@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a10" />
+  <title>GitHub Skill Radar · AI 技能雷达</title>
+  <meta name="description" content="每天扫描 GitHub 上最新的 AI Agent Skills 项目，自动翻译成中文、固定分类、计算星标趋势。默认「今日新发现」只推没试过的项目，另有飙升榜、流行榜、TOP榜与本地收藏。" />
+  <meta name="keywords" content="AI skills, Agent Skills, Claude Skills, Codex Skills, MiniMax, GitHub 趋势, 技能雷达" />
+  <meta property="og:title" content="GitHub Skill Radar · 捕捉 AI 技能的每一次星标跃迁" />
+  <meta property="og:description" content="每日更新 GitHub AI 技能榜单，自动中文翻译、分类与趋势计算。先收藏，再测试。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261127q" />
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-fx"></div>
+  </div>
+
+  <header class="topbar-wrap">
+    <div class="topbar">
+      <a class="brand" href="#/board/discover" aria-label="GitHub Skill Radar AI Skill Intelligence 首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" opacity=".45"/>
+            <circle cx="12" cy="12" r="5" opacity=".7"/>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+            <path d="M12 12 19 6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GitHub Skill Radar</strong>
+          <small>AI SKILL INTELLIGENCE</small>
+        </span>
+      </a>
+
+      <div class="header-stats" aria-label="站点统计">
+        <button class="stat-box" type="button" title="当前收录的 AI 技能项目数量，点击返回榜单">
+          <strong id="statTotal">0</strong>
+          <span>收录数量</span>
+        </button>
+        <button class="stat-box" type="button" title="保存在本机浏览器的收藏数量，点击查看收藏">
+          <strong id="statFavorites">0</strong>
+          <span>收藏数量</span>
+        </button>
+        <button class="stat-box" type="button" title="还没收藏、也没拉黑的待尝试项目，点击进入今日新发现">
+          <strong id="statPending">0</strong>
+          <span>待尝试</span>
+        </button>
+        <button class="stat-box" type="button" title="本机复制智能体安装指令的次数">
+          <strong id="statInstalls">0</strong>
+          <span>安装数量</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm admin-trigger" id="openAdminBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          管理后台
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell" aria-live="polite">
+    <div class="boot-state">
+      <span class="boot-radar"></span>
+      <p>正在接入信号…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".45"/><circle cx="12" cy="12" r="5" opacity=".7"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 12 19 6"/></svg>
+        </span>
+        <div><strong>GitHub Skill Radar</strong><small>每天扫描 GitHub 上的 AI 技能</small></div>
+      </div>
+      <div class="footer-meta">
+        <span>无数据库 · 收藏与设置仅存本机</span>
+        <span id="footerUpdated">等待数据同步</span>
+        <span>© <span id="footerYear">2026</span> GitHub Skill Radar</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">GitHub Skill Radar 需要 JavaScript 才能运行。请在浏览器中启用 JavaScript。</div>
+  </noscript>
+
+  <script src="./data/skills.js?v=20261127q"></script>
+  <script src="./data/overrides.js?v=20261127q"></script>
+  <script type="module" src="./js/app.js?v=20261127q"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "skill-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "静态 AI Skill 雷达：每日扫描 GitHub 上的 Agent Skills，自动翻译、分类、计算趋势。",
+  "scripts": {
+    "seed": "node scripts/build-seed.mjs",
+    "sync": "node scripts/sync.mjs",
+    "plan": "node scripts/sync.mjs --plan",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-skills",
+    "agent-skills",
+    "claude-skills",
+    "codex-skills",
+    "github-trending"
+  ],
+  "license": "MIT"
+}
