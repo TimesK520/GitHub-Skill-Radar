@@ -24,11 +24,6 @@
 
 需要 Node.js 20+（推荐 22/24）。
 
-```bash
-npm run serve
-# http://localhost:4173
-```
-
 Windows 用户也可以直接双击项目根目录的 **`Start preview.bat`**：它会启动本地服务器并自动打开浏览器。关闭弹出的命令行窗口即可停止服务。
 
 > 不要直接双击 `index.html`。ES Module 必须通过 HTTP 加载。
